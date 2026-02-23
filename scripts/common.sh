@@ -173,10 +173,20 @@ format_number() {
     printf "%'d" "$num" 2>/dev/null || echo "$num"
 }
 
-# URL-encode a string
+# URL-encode a string (pure bash, no python)
 urlencode() {
     local str="$1"
-    python3 -c "import sys, urllib.parse; print(urllib.parse.quote(sys.argv[1], safe=''))" "$str"
+    local length=${#str}
+    local encoded=""
+    local c
+    for (( i = 0; i < length; i++ )); do
+        c="${str:i:1}"
+        case "$c" in
+            [a-zA-Z0-9.~_-]) encoded+="$c" ;;
+            *) encoded+=$(printf '%%%02X' "'$c") ;;
+        esac
+    done
+    echo "$encoded"
 }
 
 # Build query string from key=value params
@@ -199,12 +209,23 @@ build_query() {
     echo "$query"
 }
 
-# Convert nanoTON to TON (9 decimal places)
+# Convert nanoTON to TON (9 decimal places, pure bash)
 nano_to_ton() {
     local nano="$1"
-    if command -v python3 &>/dev/null; then
-        python3 -c "import sys; print(f'{int(sys.argv[1]) / 1e9:.9f}')" "$nano"
-    else
-        echo "${nano} nanoTON"
+    # Remove leading minus for abs processing, re-add later
+    local sign=""
+    if [[ "$nano" == -* ]]; then
+        sign="-"
+        nano="${nano#-}"
     fi
+    # Pad to at least 10 digits so division works
+    while [[ ${#nano} -lt 10 ]]; do
+        nano="0${nano}"
+    done
+    local int_part="${nano:0:${#nano}-9}"
+    local frac_part="${nano:${#nano}-9:9}"
+    # Remove leading zeros from integer part
+    int_part="${int_part#"${int_part%%[!0]*}"}"
+    int_part="${int_part:-0}"
+    echo "${sign}${int_part}.${frac_part}"
 }

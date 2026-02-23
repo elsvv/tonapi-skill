@@ -73,7 +73,6 @@ bash scripts/streaming.sh --action transactions --accounts ALL
 
 - `curl` (required)
 - `jq` (optional — pretty JSON output)
-- `python3` (optional — URL encoding)
 
 ## Structure
 
