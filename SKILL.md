@@ -30,6 +30,8 @@ bash scripts/check_connection.sh
 Default: **mainnet** (`https://tonapi.io`).
 For testnet: pass `--testnet` flag to any script or set `TONAPI_NETWORK=testnet` in `config/.env`.
 
+**IMPORTANT:** Always run scripts with `bash` prefix. Scripts use bash-specific features and will not work if sourced from zsh.
+
 ## Quick Start
 
 ```bash
