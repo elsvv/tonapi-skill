@@ -1,6 +1,6 @@
-# TonAPI Skill for Claude Code
+# TonAPI Skill for AI Coding Agents
 
-Claude Code skill for working with [TonAPI](https://tonapi.io) — a REST API providing high-level access to the TON blockchain.
+A plug-and-play skill that gives AI coding agents full access to the TON blockchain via [TonAPI](https://tonapi.io). Built for the Claude Code skill format, compatible with any agent system that can run shell commands.
 
 - [TonAPI Documentation](https://docs.tonconsole.com)
 - [TON Console Dashboard](https://tonconsole.com/dashboard) — manage API keys and account
